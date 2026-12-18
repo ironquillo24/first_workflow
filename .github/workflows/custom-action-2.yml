@@ -1,0 +1,21 @@
+name: Custom action with Python 2
+
+on:
+  push:
+    branches: 
+      main
+
+jobs:
+  custom-action:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run local Python action
+        id: greet
+        uses: ./.github/actions/greet-py
+        with:
+          name: Ian
+      
+      - name: Use action output
+        env:
+          MSG: ${{ steps.greet.outputs.greeting}}
+        run: echo "OUTPUT was: $MSG"

@@ -1,0 +1,25 @@
+name: Greet in Python
+description: A minimal composite GitHub action using python
+inputs:
+  name:
+    description: Person to greet
+    required: false
+    default: World
+outputs:
+  greeting:
+    description: the formatted greeting message
+    value: ${{ steps.run_py.outputs.greeting }}
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+    
+    - name: Run custom python script
+      id: run_py
+      shell: bash
+      env:
+        INPUT_NAME: ${{ inputs.name }}
+      run: python "${{ github.action_path }}/greet.py"
