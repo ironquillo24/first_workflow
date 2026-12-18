@@ -15,6 +15,9 @@ on:
     #schedule
     #  - cron: '0 5 ** 1-5'
 
+env:
+  DEBUG: true
+
 jobs:
   build-and-test-1:
     runs-on: ubuntu-latest
@@ -48,11 +51,11 @@ jobs:
           path: test-results.xml
         
       - name: Debug message
-        if: env.DEBUG == 'true'
+        if: ${{ env.DEBUG == 'true' }}
         run: echo 'Debugging is enabled'
       
       - name: Print ENV.DEBUG
-        run: echo {{ env.DEBUG }}
+        run: echo 'debug=$DEBUG'
 
 
   build-and-test-2:
