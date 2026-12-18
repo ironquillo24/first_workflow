@@ -35,6 +35,9 @@ jobs:
         if: github.ref != 'refs/heads/main'
         run: echo "This is not the main branch."
 
+      - name: Install Dependencies
+        run: npm install
+
       - name: Run tests
         run: npm test
 
