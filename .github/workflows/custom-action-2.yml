@@ -5,6 +5,9 @@ on:
     branches: 
       - main
 
+env:
+  NAME_IN: IAN
+
 jobs:
   custom-action:
     runs-on: ubuntu-latest
@@ -16,7 +19,7 @@ jobs:
         id: greet
         uses: ./.github/actions/greet-py
         with:
-          name: Ian
+          name: ${{ env.NAME_IN  }}
       
       - name: Use action output
         env:
