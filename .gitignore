@@ -36,3 +36,6 @@ Thumbs.db
 # Keep shared VS Code settings (e.g. the YAML indent config)
 .vscode/*
 !.vscode/settings.json
+
+# Test reports
+test-results.xml
