@@ -42,7 +42,7 @@ jobs:
         run: npm test
 
       - name: Publish test results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results-1
           path: test-results.xml
@@ -50,6 +50,9 @@ jobs:
       - name: Debug message
         if: env.DEBUG == 'true'
         run: echo 'Debugging is enabled'
+      
+      - name: Print ENV.DEBUG
+        run: echo {{ env.DEBUG }}
 
 
   build-and-test-2:
