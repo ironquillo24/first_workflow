@@ -3,7 +3,7 @@ name: Custom action with Python 2
 on:
   push:
     branches: 
-      main
+      - main
 
 jobs:
   custom-action:
@@ -17,5 +17,5 @@ jobs:
       
       - name: Use action output
         env:
-          MSG: ${{ steps.greet.outputs.greeting}}
+          MSG: ${{ steps.greet.outputs.greeting }}
         run: echo "OUTPUT was: $MSG"
