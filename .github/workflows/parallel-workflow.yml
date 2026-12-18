@@ -52,7 +52,8 @@ jobs:
         run: echo 'Debugging is enabled'
       
       - name: Print ENV.DEBUG
-        run: echo {{ env.DEBUG }}
+        run: |
+          echo 'DEBUG is: $DEBUG'
 
 
   build-and-test-2:
